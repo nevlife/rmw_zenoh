@@ -24,7 +24,6 @@
 #include <optional>
 #include <string>
 #include <unordered_map>
-#include <unordered_set>
 
 #include <zenoh.hxx>
 
@@ -32,6 +31,7 @@
 #include "liveliness_utils.hpp"
 #include "message_type_support.hpp"
 #include "service_type_support.hpp"
+#include "rmw_wait_set_data.hpp"
 #include "type_support_common.hpp"
 #include "zenoh_utils.hpp"
 
@@ -154,7 +154,7 @@ private:
   using SequenceToQuery = std::unordered_map<int64_t, std::unique_ptr<ZenohQuery>>;
   std::unordered_map<size_t, SequenceToQuery> sequence_to_query_map_;
   // Wait set data.
-  std::unordered_set<rmw_wait_set_data_t *> wait_set_data_;
+  WaitSetDataList wait_set_data_;
   // Data callback manager.
   DataCallbackManager data_callback_mgr_;
   // Shutdown flag.

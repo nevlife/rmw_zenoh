@@ -25,7 +25,6 @@
 #include <optional>
 #include <string>
 #include <unordered_map>
-#include <unordered_set>
 
 #include <zenoh.hxx>
 
@@ -33,6 +32,7 @@
 #include "liveliness_utils.hpp"
 #include "message_type_support.hpp"
 #include "service_type_support.hpp"
+#include "rmw_wait_set_data.hpp"
 #include "type_support_common.hpp"
 #include "zenoh_utils.hpp"
 
@@ -139,7 +139,7 @@ private:
   // Deque to store the replies in the order they arrive.
   std::deque<std::unique_ptr<rmw_zenoh_cpp::ZenohReply>> reply_queue_;
   // Wait set data.
-  std::unordered_set<rmw_wait_set_data_t *> wait_set_data_;
+  WaitSetDataList wait_set_data_;
   // Data callback manager.
   DataCallbackManager data_callback_mgr_;
   // Sequence number for queries.

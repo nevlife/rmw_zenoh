@@ -233,7 +233,7 @@ bool SubscriptionData::init()
           sample.get_payload(),
           get_system_time_in_ns(),
           std::move(attachment_data)),
-        std::string(sample.get_keyexpr().as_string_view()));
+        sample.get_keyexpr().as_string_view());
     };
   sub_ = context_impl->session()->ext().declare_advanced_subscriber(
     sub_ke,
@@ -496,7 +496,7 @@ rmw_ret_t SubscriptionData::take_serialized_message(
 
 ///=============================================================================
 void SubscriptionData::add_new_message(
-  std::unique_ptr<SubscriptionData::Message> msg, const std::string & topic_name)
+  std::unique_ptr<SubscriptionData::Message> msg, std::string_view topic_name)
 {
   std::lock_guard<std::mutex> lock(mutex_);
   if (is_shutdown_) {
@@ -510,9 +510,9 @@ void SubscriptionData::add_new_message(
     RMW_ZENOH_LOG_DEBUG_NAMED(
       "rmw_zenoh_cpp",
       "Message queue depth of %ld reached, discarding oldest message "
-      "for subscription for %s",
+      "for subscription for %.*s",
       adapted_qos_profile.depth,
-      topic_name.c_str());
+      static_cast<int>(topic_name.size()), topic_name.data());
 
     // If the adapted_qos_profile.depth is 0, the std::move command below will result
     // in UB and the z_drop will segfault. We explicitly set the depth to a minimum of 1

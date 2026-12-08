@@ -24,8 +24,8 @@
 #include <mutex>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <unordered_map>
-#include <unordered_set>
 #include <variant>
 
 #include <zenoh.hxx>
@@ -35,6 +35,7 @@
 #include "liveliness_utils.hpp"
 #include "message_type_support.hpp"
 #include "attachment_helpers.hpp"
+#include "rmw_wait_set_data.hpp"
 #include "type_support_common.hpp"
 #include "zenoh_utils.hpp"
 
@@ -95,7 +96,7 @@ public:
   bool is_shutdown() const;
 
   // Add a new message to the queue.
-  void add_new_message(std::unique_ptr<Message> msg, const std::string & topic_name);
+  void add_new_message(std::unique_ptr<Message> msg, std::string_view topic_name);
 
   bool queue_has_data_and_attach_condition_if_not(rmw_wait_set_data_t * wait_set_data);
 
@@ -157,7 +158,7 @@ private:
   // Per-subscriber reception sequence number counter, incremented on every take.
   std::atomic<uint64_t> reception_sn_;
   // Wait set data.
-  std::unordered_set<rmw_wait_set_data_t *> wait_set_data_;
+  WaitSetDataList wait_set_data_;
   // Callback managers.
   DataCallbackManager data_callback_mgr_;
   std::shared_ptr<EventsManager> events_mgr_;
